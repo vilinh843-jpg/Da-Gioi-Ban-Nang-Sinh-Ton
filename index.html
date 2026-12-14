@@ -836,7 +836,7 @@
               <span class="icon-wrap" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
               </span>
-              <span><strong>Không giới hạn loài hay địa bàn</strong>Chọn bất kỳ loài động vật thật nào. Di chuyển tự do giữa phố thị, cống ngầm, bầu trời, rừng già và bờ biển.</span>
+              <span><strong>Không giới hạn loài, khu vực hay địa bàn</strong>Chọn bất kỳ loài động vật thật nào và tự chọn bối cảnh (Giả tưởng hiện đại, Bắc Mỹ, Châu Âu, Châu Á hoặc bất kỳ vùng địa lý thật nào).</span>
             </li>
             <li>
               <span class="icon-wrap" aria-hidden="true">
@@ -980,7 +980,20 @@
                 <input id="fOrigin" type="text" placeholder="Vd: Lớn lên hoang dã, lạc chủ, thoát khỏi lồng..." />
               </div>
               <div class="field">
-                <label for="fBiome">Điểm xuất phát</label>
+                <label for="fRegion">Khu vực thế giới</label>
+                <input id="fRegion" type="text" list="regionOptions" value="Giả tưởng hiện đại (Mặc định tự do)" placeholder="Chọn hoặc tự gõ bất kỳ vùng địa lý thật nào..." />
+                <datalist id="regionOptions">
+                  <option value="Giả tưởng hiện đại (Mặc định tự do)"></option>
+                  <option value="Bắc Mỹ (Tây Bắc · Rừng thông · Thị trấn gỗ)"></option>
+                  <option value="Châu Âu (Phố đá cổ · Rừng sồi · Tuyết dày)"></option>
+                  <option value="Châu Á (Ngõ hẻm đô thị · Chợ đêm · Núi rừng)"></option>
+                  <option value="Thảo nguyên Châu Phi"></option>
+                  <option value="Rừng mưa Nam Mỹ"></option>
+                </datalist>
+                <small>Chọn sẵn hoặc tự gõ bất kỳ vùng địa lý nào trên thế giới.</small>
+              </div>
+              <div class="field full">
+                <label for="fBiome">Điểm xuất phát (6 vùng sinh thái)</label>
                 <select id="fBiome">
                   <option value="Tự đặt khớp loài">Tự đặt khớp loài</option>
                   <option value="Phố Cổ & Ngõ Hẻm Đô Thị">1. Phố Cổ & Ngõ Hẻm Đô Thị</option>
@@ -1203,7 +1216,7 @@ Hãy DỪNG CÂU CHUYỆN NGAY TẠI ĐÂY.
 - TUYỆT ĐỐI KHÔNG tóm tắt qua loa, KHÔNG bịa thêm chi tiết chưa từng xảy ra. Chỗ nào không nhớ chắc chắn, ghi thẳng [Chưa rõ - cần người chơi bổ sung].
 
 Hãy viết bản HỒ SƠ CHUYỂN SINH đầy đủ, sắc nét theo đúng 10 MỤC:
-I. MỐC THỜI GIAN, MÙA VỤ, HƯỚNG GIÓ & VỊ TRÍ HIỆN TẠI
+I. MỐC THỜI GIAN, MÙA VỤ, HƯỚNG GIÓ, KHU VỰC & VỊ TRÍ HIỆN TẠI
 II. TRẠNG THÁI SINH HỌC & HỒ SƠ NHÂN VẬT (loài, kích cỡ, giới tính, tuổi/giai đoạn đời, vết sẹo, vết thương/nhiễm trùng/ký sinh, đói/khát/thể lực, mùi trên thân, bản năng & chu kỳ sinh học, kỹ năng sinh tồn)
 III. BIÊN NIÊN SỬ HÀNH TRÌNH SINH TỒN CHI TIẾT THEO TỪNG CHẶNG
 IV. HỒ SƠ TỪNG SINH VẬT & CON NGƯỜI ĐÃ GẶP (ghi rõ: vị trí, tính khí, thái độ, ký ức chung, ĐIỀU ĐÃ BIẾT kèm nguồn vật lý, và ĐIỀU TUYỆT ĐỐI CHƯA BIẾT)
@@ -1362,6 +1375,7 @@ Dưới đây là toàn bộ HỒ SƠ CHUYỂN SINH 10 mục từ phòng chat tr
         gender: document.getElementById("fGender"),
         age: document.getElementById("fAge"),
         origin: document.getElementById("fOrigin"),
+        region: document.getElementById("fRegion"),
         biome: document.getElementById("fBiome"),
         appearance: document.getElementById("fAppearance"),
         traits: document.getElementById("fTraits"),
@@ -1382,6 +1396,7 @@ Dưới đây là toàn bộ HỒ SƠ CHUYỂN SINH 10 mục từ phòng chat tr
 - Ngoại hình & Dấu ấn nhận diện: ${v(fields.appearance, "(Tự nhiên theo loài)")}
 - Tính khí & Bản năng nổi bật: ${v(fields.traits, "(Tự nhiên theo loài)")}
 - Xuất thân: ${v(fields.origin, "Hoang dã")}
+- Khu vực thế giới: ${v(fields.region, "Giả tưởng hiện đại (Mặc định tự do)")}
 - Điểm xuất phát: ${v(fields.biome, "Tự đặt khớp loài")}
 - Quá khứ ngắn (Backstory): ${v(fields.backstory, "(Chưa ghi)")}
 - Mục tiêu hoặc Nỗi ám ảnh hiện tại: ${v(fields.goal, "Sinh tồn và khám phá Dã Giới")}
