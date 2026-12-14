@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dã Giới — Bản Năng Sinh Tồn | Cổng Thông Tin Người Chơi</title>
+  <meta name="description" content="Thế giới mở nhập vai động vật thuần tự nhiên: hóa thân thành bất kỳ loài nào, tự do qua 6 vùng sinh thái hiện đại, 4 mùa tự vận động và sinh tồn chân thực." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F3EC;
+      --surface: #FFFDF8;
+      --surface-alt: #EFEAE0;
+      --ink: #17211B;
+      --ink-muted: #47564D;
+      --primary: #1E352B;
+      --primary-hover: #29483B;
+      --on-primary: #FAF8F3;
+      --accent: #9A5B13;
+      --accent-soft: #F5E8D5;
+      --danger: #991B1B;
+      --danger-soft: #FBE9E7;
+      --border: #D9D2C5;
+      --border-strong: #BFB6A5;
+      --shadow-sm: 0 1px 2px rgba(23, 33, 27, 0.05);
+      --shadow-md: 0 8px 24px rgba(23, 33, 27, 0.08);
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --font-serif: "Newsreader", "Cambria", "Times New Roman", serif;
+      --font-sans: "Be Vietnam Pro", "Segoe UI", "Roboto", sans-serif;
+      --max-w: 1120px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(30, 53, 43, 0.05), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(154, 91, 19, 0.05), transparent 32%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--primary); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--accent); }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 243, 236, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--on-primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 12px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--surface-alt);
+      color: var(--ink);
+    }
+
+    /* Hero Editorial */
+    .hero {
+      padding: 56px 0 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-serif);
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.18;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 4.4vw, 3.35rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+
+    .hero-lead {
+      font-size: 1.06rem;
+      color: var(--ink-muted);
+      max-width: 60ch;
+      margin: 0 0 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.93rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.18s ease, transform 0.12s ease, border-color 0.18s ease;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      color: var(--on-primary);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-alt);
+      color: var(--ink);
+    }
+
+    .editorial-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .editorial-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .editorial-box-head h2 {
+      font-size: 1.25rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .badge-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid rgba(153, 27, 27, 0.22);
+    }
+
+    .badge-forest {
+      background: rgba(30, 53, 43, 0.1);
+      color: var(--primary);
+    }
+
+    .badge-amber {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .pillar-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .pillar-list li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      align-items: start;
+      font-size: 0.93rem;
+      color: var(--ink-muted);
+    }
+
+    .pillar-list strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .icon-wrap {
+      color: var(--primary);
+      margin-top: 2px;
+    }
+
+    /* Sections */
+    section.block {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      max-width: 72ch;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.65rem, 3vw, 2.3rem);
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--ink-muted);
+    }
+
+    /* Seasons Strip */
+    .season-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover { background: var(--surface-alt); }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .season-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+    }
+
+    .season-panel h3 { font-size: 1.35rem; margin-bottom: 8px; }
+    .season-panel p { margin: 0; color: var(--ink-muted); font-size: 0.95rem; }
+
+    .season-meta {
+      display: grid;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .season-meta div {
+      background: var(--bg);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .season-meta span {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    /* Biome Atlas */
+    .atlas-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .biome-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .biome-btn {
+      width: 100%;
+      text-align: left;
+      min-height: 54px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.16s ease;
+    }
+
+    .biome-btn:hover { border-color: var(--primary); background: var(--surface-alt); }
+
+    .biome-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .biome-btn small {
+      display: block;
+      font-size: 0.76rem;
+      opacity: 0.78;
+      margin-top: 2px;
+    }
+
+    .biome-detail {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .biome-detail-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .biome-detail-head h3 { font-size: 1.65rem; }
+
+    .biome-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .biome-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+
+    .biome-card h4 {
+      margin: 0 0 6px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+    }
+
+    .biome-card.danger h4 { color: var(--danger); }
+    .biome-card p { margin: 0; font-size: 0.92rem; color: var(--ink-muted); }
+
+    /* Guide Cards */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+
+    .info-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .info-card p, .info-card li {
+      font-size: 0.93rem;
+      color: var(--ink-muted);
+    }
+
+    .info-card ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .info-card strong { color: var(--ink); }
+
+    /* NSFW Callout */
+    .nsfw-box {
+      background: var(--surface);
+      border: 1px solid rgba(153, 27, 27, 0.28);
+      border-left: 4px solid var(--danger);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      margin-bottom: 28px;
+    }
+
+    .nsfw-box h3 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nsfw-cols {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .nsfw-cols div {
+      background: var(--bg);
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .nsfw-cols strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    /* Command Table */
+    .cmd-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .cmd-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cmd-code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--surface-alt);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    .cmd-desc {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .copy-mini {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .copy-mini:hover { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+
+    /* Character Builder */
+    .builder-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .form-card, .preview-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .chip {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .chip:hover { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+
+    .field label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.93rem;
+    }
+
+    .field textarea { min-height: 76px; resize: vertical; }
+
+    .field small {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .preview-card {
+      position: sticky;
+      top: 84px;
+    }
+
+    .code-box {
+      margin: 14px 0 16px;
+      padding: 16px;
+      background: #17211B;
+      color: #EFECE4;
+      border-radius: var(--radius-sm);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 460px;
+      overflow-y: auto;
+    }
+
+    /* Migration Prompts */
+    .migration-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .migration-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 36px 0 48px;
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 100;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-md);
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid, .atlas-layout, .builder-layout, .season-panel {
+        grid-template-columns: 1fr;
+      }
+      .cards-3 { grid-template-columns: 1fr; }
+      .preview-card { position: static; }
+    }
+
+    @media (max-width: 640px) {
+      .biome-grid, .nsfw-cols, .cmd-grid, .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero { padding: 36px 0 28px; }
+      section.block { padding: 40px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="#the-gioi">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L15 8L21 9L16.5 14L18 20L12 17L6 20L7.5 14L3 9L9 8L12 2Z" />
+          </svg>
+        </span>
+        <span>
+          <span class="brand-title">Dã Giới</span>
+          <span class="brand-sub">Bản Năng Sinh Tồn</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#the-gioi">Thế Giới</a>
+        <a href="#sinh-thai">6 Vùng Sinh Thái</a>
+        <a href="#huong-dan">Hướng Dẫn & Lệnh</a>
+        <a href="#tao-ho-so">Tạo Hồ Sơ Loài</a>
+        <a href="#chuyen-sinh">Chuyển Phòng Chat</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO & WORLD -->
+    <section class="hero" id="the-gioi">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Thế Giới Mở Nhập Vai Động Vật Thuần Tự Nhiên</div>
+          <h1>Mở mắt dưới một hình hài khác, không hàng rào, không kịch bản sẵn.</h1>
+          <p class="hero-lead">
+            <strong>Dã Giới</strong> là một dải lãnh thổ hiện đại trải dài từ ngõ hẻm đô thị, công viên bờ sông, trang trại ngoại ô tới rừng nguyên sinh, núi đá và hải cảng. Hóa thân thành <strong>bất kỳ loài động vật thật nào</strong> — chó, mèo, quạ, sói, cáo, rắn, đại bàng hay rái cá — cảm nhận thế giới bằng mùi hương, gió và bản năng sinh tồn trần trụi.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#tao-ho-so">Tạo Hồ Sơ Loài Ngay</a>
+            <a class="btn btn-secondary" href="#sinh-thai">Khám Phá 6 Vùng Sinh Thái</a>
+          </div>
+        </div>
+
+        <aside class="editorial-box" aria-label="Điểm cốt lõi của thế giới">
+          <div class="editorial-box-head">
+            <h2>Bản Sắc Dã Giới</h2>
+            <span class="badge badge-danger">Tự Nhiên Trần Trụi · Mặc Định BẬT</span>
+          </div>
+          <ul class="pillar-list">
+            <li>
+              <span class="icon-wrap" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+              </span>
+              <span><strong>Không giới hạn loài hay địa bàn</strong>Chọn bất kỳ loài động vật thật nào. Di chuyển tự do giữa phố thị, cống ngầm, bầu trời, rừng già và bờ biển.</span>
+            </li>
+            <li>
+              <span class="icon-wrap" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+              </span>
+              <span><strong>Văn học giàu giác quan theo loài</strong>Chó đọc tầng mùi theo gió, mèo cảm nhận rung động râu trong đêm, chim quét toàn cảnh từ luồng khí nóng.</span>
+            </li>
+            <li>
+              <span class="icon-wrap" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>
+              </span>
+              <span><strong>4 Mùa & Chuỗi Thức Ăn Tự Vận Động</strong>Thời tiết, hướng gió, mùa động dục, mùa săn bắn và nhịp sống con người tiếp diễn độc lập từng ngày.</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="container" style="margin-top: 36px;">
+        <div class="season-tabs" role="tablist" aria-label="Chu kỳ 4 mùa Dã Giới" id="seasonTabs"></div>
+        <div class="season-panel" id="seasonPanel" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <!-- 6 BIOMES -->
+    <section class="block" id="sinh-thai">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Bản Đồ Liên Vùng Không Hàng Rào</div>
+          <h2>Sáu Vùng Sinh Thái Nối Liền</h2>
+          <p>Mọi khu vực đều kết nối thực tế qua đường bộ, hành lang bờ sông, cống ngầm, đường dây điện/mái nhà và bầu trời. Chọn một vùng để xem hệ sinh thái, nguồn mồi và mối nguy.</p>
+        </div>
+
+        <div class="atlas-layout">
+          <div class="biome-list" role="tablist" aria-label="Danh sách 6 vùng sinh thái" id="biomeList"></div>
+          <article class="biome-detail" id="biomeDetail" aria-live="polite"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAYER GUIDE & COMMANDS -->
+    <section class="block" id="huong-dan">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Quy Luật Sinh Tồn & Lệnh Tiện Ích</div>
+          <h2>Hướng Dẫn Nhập Vai</h2>
+          <p>Không nút chọn A/B cứng nhắc, không công thức toán rườm rà — chỉ có giác quan, thể trạng thật và quyết định của chính bạn ở mỗi khoảnh khắc.</p>
+        </div>
+
+        <div class="cards-3">
+          <article class="info-card">
+            <h3>Giao Tiếp 3 Tầng Sinh Học</h3>
+            <ul>
+              <li><strong>Cùng loài:</strong> Hiểu sắc thái cảnh báo, thách thức, gọi bầy, mời gọi qua tiếng kêu, mùi hương và tư thế.</li>
+              <li><strong>Khác loài:</strong> Chỉ đọc tín hiệu phổ quát (nhe răng, xù lông, cụp tai, mùi sợ hãi, nhường mồi).</li>
+              <li><strong>Với Con Người:</strong> Cảm nhận ngữ điệu, âm lượng, mùi cảm xúc và vài âm tiết quen thuộc nếu từng sống gần người.</li>
+            </ul>
+          </article>
+
+          <article class="info-card">
+            <h3>Sinh Tồn Bán-RPG Nhẹ Nhàng</h3>
+            <ul>
+              <li><strong>5 Trục Trạng Thái:</strong> Sức khỏe & Vết thương cụ thể · Đói · Khát · Thể lực · Mùi hương & Bản năng.</li>
+              <li><strong>Phân định xung đột:</strong> Dựa trên Kích cỡ loài, Bất ngờ/Vị thế địa hình, Thể trạng hiện tại và Chiến thuật tự nhiên.</li>
+              <li><strong>Phát triển thực tế:</strong> Không phép thuật — mạnh lên qua kỹ năng loài, ký ức địa bàn, vết sẹo và lập bầy/lãnh thổ.</li>
+            </ul>
+          </article>
+
+          <article class="info-card">
+            <h3>Khi Nhân Vật Chết — 3 Hướng Đi</h3>
+            <ul>
+              <li><strong>A. Chuyển sinh loài khác:</strong> Hóa thân sang bất kỳ loài mới nào (tự chọn giữ hay xóa ký ức kiếp trước).</li>
+              <li><strong>B. Tiếp quản đời con / bầy:</strong> Nhập vai thế hệ kế cận, giữ nguyên lãnh thổ, mùa vụ và kẻ thù hiện tại.</li>
+              <li><strong>C. Khởi đầu mới:</strong> Khép lại hành trình cũ và tạo hồ sơ sinh vật hoàn toàn mới.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="nsfw-box">
+          <h3>
+            Hiện Thực Tự Nhiên & Sinh Học Trần Trụi
+            <span class="badge badge-danger">Mặc Định BẬT · Mức Vừa</span>
+          </h3>
+          <p style="margin: 0; color: var(--ink-muted); font-size: 0.94rem;">
+            Dã Giới không tô hồng tự nhiên như phim hoạt hình. Chế độ này chạy mặc định ngay từ lượt đầu và gắn trực tiếp với mùi hương, thương tích và hành vi của muôn loài. Bạn có thể tự chỉnh mức độ bất cứ lúc nào bằng <code>/nsfw nhẹ</code>, <code>/nsfw vừa</code>, <code>/nsfw nặng</code> hoặc tắt bằng <code>/nsfw off</code>.
+          </p>
+          <div class="nsfw-cols">
+            <div>
+              <strong>Trục A · Tự Nhiên Tàn Khốc & Mối Nguy Con Người</strong>
+              Săn mồi đổ máu, xé xác, xác thối, vết cắn nhiễm trùng, ký sinh trùng, bệnh dại, bả độc, bẫy kẹp sắt, tai nạn giao thông, lò mổ, trại bắt thú hoang và săn trộm.
+            </div>
+            <div>
+              <strong>Trục B · Bản Năng Sinh Học & Chu Kỳ Sinh Sản</strong>
+              Chu kỳ động dục theo mùa, mùi pheromone bay theo hướng gió thu hút cả bạn tình lẫn địch thủ, giao đấu tranh bạn tình đổ máu, đánh dấu lãnh thổ, sinh nở và chọn lọc tự nhiên.
+            </div>
+          </div>
+        </div>
+
+        <h3 style="font-size: 1.35rem; margin-bottom: 14px;">Bảng Lệnh Nhanh Trong Phiên Chơi</h3>
+        <div class="cmd-grid" id="commandGrid"></div>
+      </div>
+    </section>
+
+    <!-- CHARACTER BUILDER -->
+    <section class="block" id="tao-ho-so">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Khởi Tạo Sinh Vật Tự Do</div>
+          <h2>Xưởng Tạo Hồ Sơ Loài</h2>
+          <p>Gõ <strong>bất kỳ loài động vật thật nào</strong> (hoặc bấm nhanh gợi ý bên dưới). Trường <strong>Tuổi / Giai đoạn đời</strong> luôn để mở hoàn toàn theo ý bạn. Sau khi điền xong, bấm Copy và dán làm tin nhắn đầu tiên.</p>
+        </div>
+
+        <div class="builder-layout">
+          <div class="form-card">
+            <div style="font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); margin-bottom: 10px;">Gợi ý nhanh (hoặc tự gõ bất kỳ loài nào)</div>
+            <div class="preset-chips" id="speciesPresets"></div>
+
+            <form id="profileForm" class="form-grid" novalidate>
+              <div class="field">
+                <label for="fSpecies">Loài động vật *</label>
+                <input id="fSpecies" type="text" placeholder="Vd: Mèo mướp hoang, Quạ đen, Sói xám, Rắn lục..." />
+              </div>
+              <div class="field">
+                <label for="fName">Tên hoặc Biệt danh</label>
+                <input id="fName" type="text" placeholder="Vd: Mắt Khói, Vằn, không tên..." />
+              </div>
+              <div class="field">
+                <label for="fGender">Giới tính</label>
+                <select id="fGender">
+                  <option value="Đực">Đực</option>
+                  <option value="Cái">Cái</option>
+                  <option value="Tùy chọn">Tùy chọn</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fAge">Tuổi hoặc Giai đoạn đời (tùy chọn)</label>
+                <input id="fAge" type="text" placeholder="Tự do điền theo ý bạn — hoặc để trống" />
+                <small>Không giới hạn hay gán cứng tuổi.</small>
+              </div>
+              <div class="field">
+                <label for="fOrigin">Xuất thân</label>
+                <input id="fOrigin" type="text" placeholder="Vd: Lớn lên hoang dã, lạc chủ, thoát khỏi lồng..." />
+              </div>
+              <div class="field">
+                <label for="fBiome">Điểm xuất phát</label>
+                <select id="fBiome">
+                  <option value="Tự đặt khớp loài">Tự đặt khớp loài</option>
+                  <option value="Phố Cổ & Ngõ Hẻm Đô Thị">1. Phố Cổ & Ngõ Hẻm Đô Thị</option>
+                  <option value="Công Viên Trung Tâm & Bờ Sông">2. Công Viên Trung Tâm & Bờ Sông</option>
+                  <option value="Vành Đai Ngoại Ô & Trang Trại">3. Vành Đai Ngoại Ô & Trang Trại</option>
+                  <option value="Rừng Nguyên Sinh & Đầm Lầy Sương">4. Rừng Nguyên Sinh & Đầm Lầy Sương</option>
+                  <option value="Dãy Núi Đá & Rừng Thông Cao">5. Dãy Núi Đá & Rừng Thông Cao</option>
+                  <option value="Bờ Biển Đá, Hải Cảng & Bãi Bồi">6. Bờ Biển Đá, Hải Cảng & Bãi Bồi</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="fAppearance">Ngoại hình & Dấu ấn nhận diện</label>
+                <input id="fAppearance" type="text" placeholder="Màu lông/vảy/vũ, vóc dáng, sẹo cũ, vết rách tai..." />
+              </div>
+              <div class="field full">
+                <label for="fTraits">Tính khí & Bản năng nổi bật</label>
+                <input id="fTraits" type="text" placeholder="Vd: Cảnh giác cực cao, lì lợm, rình mồi kiên nhẫn..." />
+              </div>
+              <div class="field full">
+                <label for="fBackstory">Quá khứ ngắn</label>
+                <textarea id="fBackstory" placeholder="Chuyện gì đã xảy ra trước khoảnh khắc hành trình bắt đầu?"></textarea>
+              </div>
+              <div class="field">
+                <label for="fGoal">Mục tiêu / Nỗi ám ảnh hiện tại</label>
+                <input id="fGoal" type="text" placeholder="Vd: Sống qua mùa đông, tìm lại bầy, giữ lãnh thổ..." />
+              </div>
+              <div class="field">
+                <label for="fBonds">Mối quan hệ ban đầu (nếu có)</label>
+                <input id="fBonds" type="text" placeholder="Bầy đàn, bạn đồng hành, kẻ thù, con người từng gặp..." />
+              </div>
+              <div class="field full">
+                <label for="fSecrets">Bí mật riêng (các sinh vật khác sẽ không tự biết)</label>
+                <input id="fSecrets" type="text" placeholder="Tùy chọn — nơi giấu hang, vết thương ẩn, ký ức cũ..." />
+              </div>
+            </form>
+          </div>
+
+          <div class="preview-card">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+              <h3 style="font-size: 1.3rem;">Bản Hồ Sơ Sẵn Sàng Gửi</h3>
+              <span class="badge badge-forest">Cập nhật trực tiếp</span>
+            </div>
+            <pre class="code-box" id="profilePreview"></pre>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-primary" id="copyProfileBtn">Copy Hồ Sơ 1 Chạm</button>
+              <button type="button" class="btn btn-secondary" id="resetFormBtn">Xóa Trắng Mẫu</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAT MIGRATION PROMPTS -->
+    <section class="block" id="chuyen-sinh">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Tiếp Nối Hành Trình Dài Hơi</div>
+          <h2>Bộ Prompt Chuyển Phòng Chat</h2>
+          <p>Khi hành trình đã kéo dài 50–100+ lượt, dùng 2 mẫu dưới đây để chuyển sang phòng chat mới mà vẫn giữ trọn trạng thái sinh học, vết thương, mùa vụ, lãnh thổ, bầy đàn và đúng khoảnh khắc đang dừng.</p>
+        </div>
+
+        <div class="migration-card">
+          <div class="migration-bar">
+            <div class="season-tabs" style="margin: 0;" role="tablist" aria-label="Chọn phần prompt chuyển sinh">
+              <button type="button" class="tab-btn" role="tab" aria-selected="true" data-mig="part1">Phần 1 · Dán Cuối Phòng Cũ</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-mig="part2">Phần 2 · Dán Đầu Phòng Mới</button>
+            </div>
+            <button type="button" class="btn btn-primary" id="copyMigrationBtn">Copy Prompt Đang Chọn</button>
+          </div>
+          <p id="migrationHint" style="margin: 0; font-size: 0.9rem; color: var(--ink-muted);"></p>
+          <pre class="code-box" id="migrationPreview"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>Dã Giới — Bản Năng Sinh Tồn</strong> · Thế giới mở nhập vai động vật thuần tự nhiên.<br />
+      Mọi loài đều có quyền sống, săn mồi và để lại dấu vết của riêng mình.
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const SEASONS = [
+        {
+          id: "xuan",
+          label: "Mùa Xuân",
+          title: "Xuân — Mùa Sinh Sản & Mưa Phùn",
+          desc: "Cỏ non phủ kín rìa rừng và bờ sông; hàng loạt loài chim, thú nhỏ bắt đầu làm tổ và sinh con. Mưa phùn ẩm ướt liên tục xóa nhanh dấu mùi trên đất.",
+          prey: "Nhiều con non và trứng chim dễ săn, nhưng thú mẹ cực kỳ hung dữ bảo vệ ổ.",
+          hazard: "Lũ nhỏ ở cống ngầm, xung đột lãnh thổ quanh khu làm tổ."
+        },
+        {
+          id: "ha",
+          label: "Mùa Hạ",
+          title: "Hạ — Nắng Gắt, Bão Lớn & Ký Sinh",
+          desc: "Nhựa đường đô thị nóng rát đệm chân, suối cạn dần khiến cơn khát trở thành áp lực lớn nhất ban ngày. Đêm hạ thường có giông bão bất ngờ làm ngập hang thấp.",
+          prey: "Côn trùng, cá nước nông và rác thực phẩm lên men dồi dào quanh phố và cảng.",
+          hazard: "Khát giảm nhanh, xác thối phân hủy cực nhanh, ve/ký sinh và bệnh tật bùng phát."
+        },
+        {
+          id: "thu",
+          label: "Mùa Thu",
+          title: "Thu — Tích Mỡ, Động Dục & Mùa Săn",
+          desc: "Gió lạnh bắt đầu kéo về. Nhiều loài thú lớn bước vào mùa động dục (rut) dữ dội với mùi pheromone lan xa và những trận giao đấu tranh bạn tình đổ máu.",
+          prey: "Chim di cư bay qua bầu trời, thú rừng bận tích mỡ và di chuyển mạnh.",
+          hazard: "Mùa săn bắn của con người ở rừng và núi đá — dày đặc bẫy sắt, chó săn và tiếng súng."
+        },
+        {
+          id: "dong",
+          label: "Mùa Đông",
+          title: "Đông — Giá Rét & Cuộc Tràn Về Phố",
+          desc: "Thức ăn cạn kiệt, gió mùa rút thể lực rất nhanh nếu không có hang kín gió. Sương muối và băng giá bao phủ vùng núi đá cao.",
+          prey: "Khan hiếm nghiêm trọng; xác thú chết rét trở thành chiến lợi phẩm bị tranh giành khốc liệt.",
+          hazard: "Thú rừng đói tràn sát rìa ngoại ô và bãi rác đô thị, va chạm trực diện với chó hoang và con người."
+        }
+      ];
+
+      const BIOMES = [
+        {
+          id: "do_thi",
+          name: "1. Phố Cổ & Ngõ Hẻm Đô Thị",
+          tag: "Bê tông · Cống ngầm · Mái tôn",
+          desc: "Mê cung của những con hẻm ẩm rêu, mái tôn nối liền nhau, đường dây điện chằng chịt, cống ngầm tối đen và khu bãi rác sau các quán ăn đêm.",
+          species: "Mèo hoang, chó thả rông, chuột cống, bồ câu, quạ phố, chim sẻ, thằn lằn, dơi gác mái.",
+          food: "Thức ăn thừa sau bếp quán, cá rơi ở chợ sáng, chuột trong cống, khay đồ ăn do người qua đường đặt rải rác.",
+          danger: "Xe cộ lao nhanh, bả chuột/bả chó, xe lưới sắt đội bắt thú hoang lúc rạng sáng, dây điện cao thế, đàn chó chiếm hẻm.",
+          routes: "Thông sang Công Viên & Bờ Sông (qua cống ngầm, cầu vượt, mái nhà) và sang Hải Cảng (qua khu kho vận)."
+        },
+        {
+          id: "cong_vien_song",
+          name: "2. Công Viên Trung Tâm & Bờ Sông",
+          tag: "Vùng đệm xanh · Hành lang nước",
+          desc: "Dải cây cổ thụ, hồ nước nhân tạo, bãi lau sậy và bờ kè đá chạy dọc con sông lớn. Ban ngày nhộn nhịp người đi bộ; đêm xuống trở thành tuyến di chuyển tự do của muôn loài.",
+          species: "Vịt trời, diệc, rùa nước, sóc, mèo hoang ranh ma, chó đi dạo có chủ, cáo đô thị lẩn lúc nửa đêm, rắn nước.",
+          food: "Cá nhỏ ven bờ, ếch nhái, côn trùng, trứng chim trong bụi rậm, vụn thức ăn quanh ghế đá.",
+          danger: "Chó nhà cỡ lớn kéo xích hung dữ, lưỡi câu cá bỏ quên dưới bãi cỏ, nước thải xả trộm từng đoạn sông.",
+          routes: "Hành lang tự nhiên nối thẳng Phố Cổ ↔ Vành Đai Ngoại Ô & Trang Trại dọc theo hai bờ sông."
+        },
+        {
+          id: "ngoai_o_trang_trai",
+          name: "3. Vành Đai Ngoại Ô & Trang Trại",
+          tag: "Nhà vườn · Kho rơm · Quốc lộ",
+          desc: "Khu dân cư thưa thớt xen giữa đồng cỏ, chuồng gia cầm, kho rơm ấm áp, đường ray tàu hàng cũ, bãi phế liệu gỉ sét và một lò mổ ven quốc lộ nồng mùi sắt máu.",
+          species: "Chó giữ nhà cỡ lớn, cáo đỏ, chồn, cú lợn, rắn chuột, mèo kho thóc, gia súc gia cầm, quạ đồng.",
+          food: "Chuột đồng dày đặc quanh kho lúa, gia cầm sơ hở, phế phẩm từ lò mổ, trái cây rụng trong vườn.",
+          danger: "Chó giữ nhà đi theo bầy, súng hơi chủ trại, bẫy kẹp quanh hàng rào, xe tải chạy đêm trên quốc lộ, lò mổ.",
+          routes: "Nối Công Viên & Bờ Sông ↔ Rừng Nguyên Sinh & Đầm Lầy Sương qua đồng cỏ và đường ray cũ."
+        },
+        {
+          id: "rung_dam_lay",
+          name: "4. Rừng Nguyên Sinh & Đầm Lầy Sương",
+          tag: "Tán dày · Thảm lá giữ mùi · Suối đá",
+          desc: "Rừng già nhiều tầng tán với thảm lá mục lưu mùi suốt nhiều giờ, những con suối đá lạnh buốt và vùng đầm lầy rậm rạp ít dấu chân con người.",
+          species: "Sói, cáo rừng, linh miêu, lợn rừng, hươu nai, rắn lục/trăn, rái cá, diều hâu, cú đại bàng, gấu vùng sâu.",
+          food: "Thỏ rừng, hươu non, cá suối, xác thú chết, quả dại, tổ chim và tổ ong rừng.",
+          danger: "Thiên địch đỉnh chuỗi thức ăn, bẫy dây thòng lọng của thợ săn trộm, ký sinh trùng đầm lầy, mùa săn Thu–Đông.",
+          routes: "Nối Vành Đai Ngoại Ô ↔ Dãy Núi Đá & Rừng Thông Cao theo triền dốc và khe suối."
+        },
+        {
+          id: "nui_da_rung_thong",
+          name: "5. Dãy Núi Đá & Rừng Thông Cao",
+          tag: "Vách đá · Hang sâu · Gió lạnh",
+          desc: "Vách đá dựng đứng, hang động kín gió và rừng thông cao quanh năm gió hú. Không khí lạnh sớm khi sang Thu và thường có sương muối, băng giá vào Đông.",
+          species: "Đại bàng núi, dê núi, sói đàn lớn, gấu tìm hang ngủ đông, báo núi/linh miêu, quạ đen cỡ lớn, rắn đá.",
+          food: "Thú ăn cỏ vùng núi, sóc đá, xác thú rơi vực, cá hồi ngược dòng theo mùa.",
+          danger: "Giá rét rút thể lực cực nhanh, lở đá, rơi vực, khan hiếm mồi mùa đông, tranh chấp hang trú rét đẫm máu.",
+          routes: "Nối Rừng Nguyên Sinh ↔ Nhánh vách đá đổ thẳng xuống Bờ Biển Đá."
+        },
+        {
+          id: "bo_bien_hai_cang",
+          name: "6. Bờ Biển Đá, Hải Cảng & Bãi Bồi",
+          tag: "Cầu cảng · Thủy triều · Gió mặn",
+          desc: "Cầu cảng gỗ mục nồng mùi cá tanh, bãi đá lộ ra mỗi lần thủy triều rút, đầm phá cửa sông và những con tàu đánh cá rì rầm cập bến lúc rạng sáng.",
+          species: "Hải âu, bồ nông, chó mèo hoang khu cảng, chuột kho tàu, cua ốc bãi triều, rái cá biển, hải cẩu, cá heo.",
+          food: "Cá rơi từ lưới tàu, đầu cá bỏ lại trên cầu cảng, cua ghẹ lúc triều rút, đàn cá trích ven bờ.",
+          danger: "Lưới đánh cá bỏ sót dễ mắc kẹt, vệt dầu loang quanh cảng, bão biển bất ngờ, thủy triều dâng nhanh kẹt hang đá.",
+          routes: "Nối Phố Cổ (khu kho vận) ↔ Cửa Sông ↔ Vách đá ven biển chân Núi Đá."
+        }
+      ];
+
+      const COMMANDS = [
+        { cmd: "/hud", desc: "Xem bảng trạng thái sinh học chi tiết (vết thương, đói/khát, mùi hương, giác quan)." },
+        { cmd: "/map", desc: "Xem bản đồ 6 vùng sinh thái nối liền và các lối thông địa hình." },
+        { cmd: "/pack", desc: "Xem sổ bầy đàn, bạn đồng hành, đàn con và lãnh thổ đã đánh dấu." },
+        { cmd: "/season", desc: "Xem lịch 4 mùa, hướng gió, nguồn mồi và cảnh báo hoạt động con người." },
+        { cmd: "/track", desc: "Xem sổ dấu vết và những loài/mối nguy bạn đã từng trực tiếp chạm trán." },
+        { cmd: "/omen", desc: "Xem các dấu hiệu môi trường bất thường đã bắt gặp." },
+        { cmd: "/nsfw vừa", desc: "Chỉnh mức Tự Nhiên Trần Trụi & Sinh Học: nhẹ · vừa (mặc định BẬT) · nặng · off." },
+        { cmd: "/dark vừa", desc: "Chỉnh bầu không khí khắc nghiệt của thế giới: nhẹ · vừa · nặng." },
+        { cmd: "/tua qua đêm", desc: "Tua nhanh thời gian, giấc ngủ, chặng đường hoặc sang mùa kế tiếp." },
+        { cmd: "/length 2", desc: "Chọn độ dài lượt truyện: 1 (Gọn) · 2 (Vừa) · 3 (Đại cảnh)." },
+        { cmd: "/recap", desc: "Tóm tắt ngắn tình hình sinh tồn, lãnh thổ, bầy đàn và mối nguy gần nhất." },
+        { cmd: "/gm [câu hỏi]", desc: "Hỏi riêng Quản Trò về luật sinh học hoặc thế giới mà không đẩy cảnh." }
+      ];
+
+      const SPECIES_PRESETS = [
+        { label: "Chó hoang", species: "Chó ta lai hoang", appearance: "Bộ lông vàng xám bám bụi, tai trái có vết sứt nhỏ, dáng gầy nhưng gân guốc", traits: "Cảnh giác cao, trung thành nếu tin tưởng, đọc mùi rất nhạy", origin: "Bị bỏ rơi từ nhỏ, lớn lên quanh khu chợ đêm", biome: "Phố Cổ & Ngõ Hẻm Đô Thị" },
+        { label: "Mèo hoang", species: "Mèo mướp hoang", appearance: "Lông vằn xám tối lẫn bóng đêm, râu mép dài, mắt vàng sắc", traits: "Độc lập, kiên nhẫn rình mồi, nhớ đường mái nhà cực tốt", origin: "Sinh ra trên gác mái cũ khu phố cổ", biome: "Phố Cổ & Ngõ Hẻm Đô Thị" },
+        { label: "Quạ đen", species: "Quạ đen đô thị", appearance: "Bộ lông đen ánh xanh đậm, mỏ dày khỏe, một móng chân giữa hơi cong", traits: "Ranh mãnh, trí nhớ mặt người cực lâu, thích thu thập vật sáng", origin: "Tách đàn lớn ven cảng biển", biome: "Bờ Biển Đá, Hải Cảng & Bãi Bồi" },
+        { label: "Sói xám", species: "Sói xám rừng sâu", appearance: "Lông xám tro dày pha đen dọc sống lưng, hàm rộng khỏe", traits: "Kỷ luật bầy đàn, bền bỉ đường dài, nhạy mùi máu theo gió", origin: "Rời bầy cũ sau mùa đông khắc nghiệt", biome: "Rừng Nguyên Sinh & Đầm Lầy Sương" },
+        { label: "Cáo đỏ", species: "Cáo đỏ", appearance: "Lông hung đỏ pha trắng ở chóp đuôi, tai dựng lớn nhạy âm", traits: "Khôn ngoan, tránh đối đầu trực diện, giỏi lợi dụng đêm tối", origin: "Sống ở rìa trang trại và công viên ven sông", biome: "Vành Đai Ngoại Ô & Trang Trại" },
+        { label: "Đại bàng núi", species: "Đại bàng vàng", appearance: "Sải cánh rộng màu nâu sẫm ánh vàng gáy, móng vuốt sắc cong", traits: "Tầm nhìn cực xa, kiêu hãnh, săn mồi chớp nhoáng từ trên cao", origin: "Làm tổ trên vách đá cao rừng thông", biome: "Dãy Núi Đá & Rừng Thông Cao" },
+        { label: "Rái cá", species: "Rái cá sông", appearance: "Lông nâu mượt chống nước, thân thuôn dài, râu nhạy dòng chảy", traits: "Linh hoạt dưới nước, tinh nghịch nhưng quyết liệt khi giữ bãi cá", origin: "Lớn lên dọc khúc sông nhiều lau sậy", biome: "Công Viên Trung Tâm & Bờ Sông" },
+        { label: "Rắn lục", species: "Rắn lục đuôi đỏ", appearance: "Vảy xanh lục hòa lẫn tán lá, chóp đuôi nâu đỏ, đầu tam giác", traits: "Tĩnh lặng tuyệt đối, săn phục kích bằng cảm biến nhiệt và nọc độc", origin: "Hoang dã trong tầng bụi rậm đầm lầy", biome: "Rừng Nguyên Sinh & Đầm Lầy Sương" }
+      ];
+
+      const MIGRATION = {
+        part1: {
+          hint: "Dán nguyên khối này vào cuối phòng chat cũ để tổng kết toàn bộ hành trình 10 mục trước khi sang phòng mới:",
+          text: `(OOC: LỆNH CHUYỂN SINH — TỔNG KẾT TOÀN BỘ HỒ SƠ ĐỂ CHUYỂN PHÒNG CHAT MỚI)
+
+Hãy DỪNG CÂU CHUYỆN NGAY TẠI ĐÂY.
+- KHÔNG đẩy cốt truyện thêm, KHÔNG viết tiếp cảnh hay hành động mới.
+- KHÔNG dùng bất kỳ thẻ XML nào trong toàn bộ bản tổng kết này (chỉ dùng văn bản thuần, đề mục và gạch đầu dòng rõ ràng).
+- TUYỆT ĐỐI KHÔNG tóm tắt qua loa, KHÔNG bịa thêm chi tiết chưa từng xảy ra. Chỗ nào không nhớ chắc chắn, ghi thẳng [Chưa rõ - cần người chơi bổ sung].
+
+Hãy viết bản HỒ SƠ CHUYỂN SINH đầy đủ, sắc nét theo đúng 10 MỤC:
+I. MỐC THỜI GIAN, MÙA VỤ, HƯỚNG GIÓ & VỊ TRÍ HIỆN TẠI
+II. TRẠNG THÁI SINH HỌC & HỒ SƠ NHÂN VẬT (loài, kích cỡ, giới tính, tuổi/giai đoạn đời, vết sẹo, vết thương/nhiễm trùng/ký sinh, đói/khát/thể lực, mùi trên thân, bản năng & chu kỳ sinh học, kỹ năng sinh tồn)
+III. BIÊN NIÊN SỬ HÀNH TRÌNH SINH TỒN CHI TIẾT THEO TỪNG CHẶNG
+IV. HỒ SƠ TỪNG SINH VẬT & CON NGƯỜI ĐÃ GẶP (ghi rõ: vị trí, tính khí, thái độ, ký ức chung, ĐIỀU ĐÃ BIẾT kèm nguồn vật lý, và ĐIỀU TUYỆT ĐỐI CHƯA BIẾT)
+V. LÃNH THỔ, BẦY ĐÀN & BIẾN ĐỘNG HỆ SINH THÁI
+VI. MỤC TIÊU SINH TỒN, MỐI NGUY & SỰ KIỆN SẮP TỚI
+VII. DẤU VẾT, NGUỒN NƯỚC/MỒI & ĐỊA ĐIỂM ĐÃ THUỘC LÒNG
+VIII. LỊCH SỬ MÙA VỤ, DI CƯ & VÒNG ĐỜI (nếu có chuyển sinh / kế tục)
+IX. KHUNG HÌNH ĐÓNG BĂNG CỦA CẢNH HIỆN TẠI (địa hình, gió/mùi, danh sách hiện diện, trích 2-4 câu cuối cùng)
+X. GHI CHÚ VĂN PHONG, MỨC /nsfw, /dark & THỎA THUẬN OOC`
+        },
+        part2: {
+          hint: "Sau khi đọc và chỉnh tay bản tổng kết ở phòng cũ (nếu cần), dán nguyên khối này vào đầu phòng chat mới:",
+          text: `(OOC: NẠP HỒ SƠ CHUYỂN SINH — TIẾP TỤC HÀNH TRÌNH TỪ PHÒNG CHAT CŨ)
+
+Dưới đây là toàn bộ HỒ SƠ CHUYỂN SINH 10 mục từ phòng chat trước. Hãy xử lý theo đúng 5 yêu cầu bắt buộc:
+1. Ghi nhận toàn bộ thông tin bên dưới là SỰ THẬT TUYỆT ĐỐI — không tự sửa, không xóa thương tích/sự kiện đã xảy ra.
+2. Tuân thủ nghiêm ngặt Tường lửa nhận thức theo Mục IV: mọi sinh vật và con người chỉ biết phần ĐÃ BIẾT, tuyệt đối không biết phần CHƯA BIẾT.
+3. Giữ nguyên mức /nsfw, /dark, hướng gió, mùa vụ, tính khí từng cá thể và mọi quy tắc nhập vai (cấm cướp hành động, cấm hỏi chọn A/B).
+4. Khôi phục chính xác 100% trạng thái sinh học, vết thương, lãnh thổ, bầy đàn và mùi hương vào khối trạng thái cuối lượt.
+5. Tóm tắt nối nhịp thật gọn trong 2–3 câu ngay tại KHUNG HÌNH ĐÓNG BĂNG (Mục IX), rồi tiếp tục câu chuyện tự nhiên ngay đúng khoảnh khắc đó.
+
+--- BẮT ĐẦU HỒ SƠ CHUYỂN SINH ---
+
+[Dán toàn bộ bản Hồ Sơ Chuyển Sinh 10 mục từ phòng chat cũ vào đây]
+
+--- KẾT THÚC HỒ SƠ CHUYỂN SINH ---`
+        }
+      };
+
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+      }
+
+      async function copyText(text, label) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(label || "Đã copy vào bộ nhớ tạm!");
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast(label || "Đã copy vào bộ nhớ tạm!");
+        }
+      }
+
+      // Render Seasons
+      const seasonTabs = document.getElementById("seasonTabs");
+      const seasonPanel = document.getElementById("seasonPanel");
+      function renderSeason(id) {
+        const s = SEASONS.find((x) => x.id === id) || SEASONS[0];
+        seasonTabs.querySelectorAll("button").forEach((b) => {
+          b.setAttribute("aria-selected", b.dataset.id === s.id ? "true" : "false");
+        });
+        seasonPanel.innerHTML = `
+          <div>
+            <h3>${s.title}</h3>
+            <p>${s.desc}</p>
+          </div>
+          <div class="season-meta">
+            <div><span>Nguồn mồi & Sinh học</span>${s.prey}</div>
+            <div><span>Mối nguy nổi bật</span>${s.hazard}</div>
+          </div>
+        `;
+      }
+      SEASONS.forEach((s, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tab-btn";
+        btn.role = "tab";
+        btn.dataset.id = s.id;
+        btn.textContent = s.label;
+        btn.setAttribute("aria-selected", idx === 0 ? "true" : "false");
+        btn.addEventListener("click", () => renderSeason(s.id));
+        seasonTabs.appendChild(btn);
+      });
+      renderSeason(SEASONS[0].id);
+
+      // Render Biomes
+      const biomeList = document.getElementById("biomeList");
+      const biomeDetail = document.getElementById("biomeDetail");
+      function renderBiome(id) {
+        const b = BIOMES.find((x) => x.id === id) || BIOMES[0];
+        biomeList.querySelectorAll("button").forEach((btn) => {
+          btn.setAttribute("aria-selected", btn.dataset.id === b.id ? "true" : "false");
+        });
+        biomeDetail.innerHTML = `
+          <div class="biome-detail-head">
+            <h3>${b.name}</h3>
+            <span class="badge badge-amber">${b.tag}</span>
+          </div>
+          <p style="margin: 0; color: var(--ink-muted);">${b.desc}</p>
+          <div class="biome-grid">
+            <div class="biome-card">
+              <h4>Loài phổ biến</h4>
+              <p>${b.species}</p>
+            </div>
+            <div class="biome-card">
+              <h4>Nguồn thức ăn</h4>
+              <p>${b.food}</p>
+            </div>
+            <div class="biome-card danger">
+              <h4>Mối nguy thực tế</h4>
+              <p>${b.danger}</p>
+            </div>
+            <div class="biome-card">
+              <h4>Lối thông liên vùng</h4>
+              <p>${b.routes}</p>
+            </div>
+          </div>
+        `;
+      }
+      BIOMES.forEach((b, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "biome-btn";
+        btn.role = "tab";
+        btn.dataset.id = b.id;
+        btn.setAttribute("aria-selected", idx === 0 ? "true" : "false");
+        btn.innerHTML = `<span><strong>${b.name}</strong><small>${b.tag}</small></span><span aria-hidden="true">→</span>`;
+        btn.addEventListener("click", () => renderBiome(b.id));
+        biomeList.appendChild(btn);
+      });
+      renderBiome(BIOMES[0].id);
+
+      // Render Commands
+      const commandGrid = document.getElementById("commandGrid");
+      COMMANDS.forEach((c) => {
+        const item = document.createElement("div");
+        item.className = "cmd-item";
+        item.innerHTML = `
+          <div>
+            <span class="cmd-code">${c.cmd}</span>
+            <p class="cmd-desc">${c.desc}</p>
+          </div>
+          <button type="button" class="copy-mini" aria-label="Copy lệnh ${c.cmd}">Copy</button>
+        `;
+        item.querySelector("button").addEventListener("click", () => copyText(c.cmd, `Đã copy lệnh ${c.cmd}`));
+        commandGrid.appendChild(item);
+      });
+
+      // Species Builder
+      const presetsWrap = document.getElementById("speciesPresets");
+      const fields = {
+        species: document.getElementById("fSpecies"),
+        name: document.getElementById("fName"),
+        gender: document.getElementById("fGender"),
+        age: document.getElementById("fAge"),
+        origin: document.getElementById("fOrigin"),
+        biome: document.getElementById("fBiome"),
+        appearance: document.getElementById("fAppearance"),
+        traits: document.getElementById("fTraits"),
+        backstory: document.getElementById("fBackstory"),
+        goal: document.getElementById("fGoal"),
+        bonds: document.getElementById("fBonds"),
+        secrets: document.getElementById("fSecrets")
+      };
+      const profilePreview = document.getElementById("profilePreview");
+
+      function buildProfileText() {
+        const v = (el, fallback = "") => (el.value.trim() || fallback);
+        return `[HỒ SƠ SINH VẬT — BẮT ĐẦU HÀNH TRÌNH]
+- Tên hoặc Biệt danh: ${v(fields.name, "(Chưa đặt)")}
+- Loài động vật: ${v(fields.species, "(Chưa điền)")}
+- Giới tính: ${v(fields.gender, "Tùy chọn")}
+- Tuổi hoặc Giai đoạn đời: ${v(fields.age, "")}
+- Ngoại hình & Dấu ấn nhận diện: ${v(fields.appearance, "(Tự nhiên theo loài)")}
+- Tính khí & Bản năng nổi bật: ${v(fields.traits, "(Tự nhiên theo loài)")}
+- Xuất thân: ${v(fields.origin, "Hoang dã")}
+- Điểm xuất phát: ${v(fields.biome, "Tự đặt khớp loài")}
+- Quá khứ ngắn (Backstory): ${v(fields.backstory, "(Chưa ghi)")}
+- Mục tiêu hoặc Nỗi ám ảnh hiện tại: ${v(fields.goal, "Sinh tồn và khám phá Dã Giới")}
+- Bí mật riêng (các sinh vật khác không tự biết): ${v(fields.secrets, "Không có")}
+- Mối quan hệ ban đầu: ${v(fields.bonds, "Đơn độc")}`;
+      }
+
+      function updateProfilePreview() {
+        profilePreview.textContent = buildProfileText();
+      }
+
+      SPECIES_PRESETS.forEach((p) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "chip";
+        chip.textContent = p.label;
+        chip.addEventListener("click", () => {
+          fields.species.value = p.species;
+          fields.appearance.value = p.appearance;
+          fields.traits.value = p.traits;
+          fields.origin.value = p.origin;
+          fields.biome.value = p.biome;
+          // Giữ nguyên trường tuổi do người chơi tự quyết định
+          updateProfilePreview();
+          showToast(`Đã điền gợi ý loài: ${p.label}`);
+        });
+        presetsWrap.appendChild(chip);
+      });
+
+      Object.values(fields).forEach((el) => {
+        el.addEventListener("input", updateProfilePreview);
+        el.addEventListener("change", updateProfilePreview);
+      });
+
+      document.getElementById("copyProfileBtn").addEventListener("click", () => {
+        copyText(buildProfileText(), "Đã copy Hồ Sơ Sinh Vật!");
+      });
+
+      document.getElementById("resetFormBtn").addEventListener("click", () => {
+        document.getElementById("profileForm").reset();
+        updateProfilePreview();
+        showToast("Đã xóa trắng mẫu hồ sơ.");
+      });
+
+      updateProfilePreview();
+
+      // Migration Tabs
+      let activeMig = "part1";
+      const migHint = document.getElementById("migrationHint");
+      const migPreview = document.getElementById("migrationPreview");
+      const migButtons = document.querySelectorAll("[data-mig]");
+
+      function renderMigration(key) {
+        activeMig = key;
+        migButtons.forEach((b) => {
+          b.setAttribute("aria-selected", b.dataset.mig === key ? "true" : "false");
+        });
+        migHint.textContent = MIGRATION[key].hint;
+        migPreview.textContent = MIGRATION[key].text;
+      }
+
+      migButtons.forEach((b) => {
+        b.addEventListener("click", () => renderMigration(b.dataset.mig));
+      });
+
+      document.getElementById("copyMigrationBtn").addEventListener("click", () => {
+        copyText(MIGRATION[activeMig].text, activeMig === "part1" ? "Đã copy Prompt Phần 1!" : "Đã copy Prompt Phần 2!");
+      });
+
+      renderMigration("part1");
+    })();
+  </script>
+</body>
+</html>
