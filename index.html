@@ -898,7 +898,7 @@
           <article class="info-card">
             <h3>Sinh Tồn Bán-RPG Nhẹ Nhàng</h3>
             <ul>
-              <li><strong>5 Trục Trạng Thái:</strong> Sức khỏe & Vết thương cụ thể · Đói · Khát · Thể lực · Mùi hương & Bản năng.</li>
+              <li><strong>5 Trục Trạng Thái:</strong> Sức khỏe & Vết thương cụ thể · Độ No &amp; Nước (<code>100%</code> = no/đủ nước, <code>0%</code> = kiệt quệ) · Thể lực · Mùi hương &amp; Bản năng · Lãnh thổ &amp; Bầy đàn.</li>
               <li><strong>Phân định xung đột:</strong> Dựa trên Kích cỡ loài, Bất ngờ/Vị thế địa hình, Thể trạng hiện tại và Chiến thuật tự nhiên.</li>
               <li><strong>Phát triển thực tế:</strong> Không phép thuật — mạnh lên qua kỹ năng loài, ký ức địa bàn, vết sẹo và lập bầy/lãnh thổ.</li>
             </ul>
@@ -1180,18 +1180,19 @@
       ];
 
       const COMMANDS = [
-        { cmd: "/hud", desc: "Xem bảng trạng thái sinh học chi tiết (vết thương, đói/khát, mùi hương, giác quan)." },
+        { cmd: "/hud", desc: "Xem bảng trạng thái sinh học chi tiết (vết thương, độ no/nước [100% = đủ], mùi hương, giác quan)." },
         { cmd: "/map", desc: "Xem bản đồ 6 vùng sinh thái nối liền và các lối thông địa hình." },
         { cmd: "/pack", desc: "Xem sổ bầy đàn, bạn đồng hành, đàn con và lãnh thổ đã đánh dấu." },
-        { cmd: "/season", desc: "Xem lịch 4 mùa, hướng gió, nguồn mồi và cảnh báo hoạt động con người." },
+        { cmd: "/season", desc: "Xem lịch mùa vụ (4 mùa hoặc Mưa/Khô), hướng gió, nguồn mồi và cảnh báo hoạt động con người." },
         { cmd: "/track", desc: "Xem sổ dấu vết và những loài/mối nguy bạn đã từng trực tiếp chạm trán." },
         { cmd: "/omen", desc: "Xem các dấu hiệu môi trường bất thường đã bắt gặp." },
-        { cmd: "/nsfw vừa", desc: "Chỉnh mức Tự Nhiên Trần Trụi & Sinh Học: nhẹ · vừa (mặc định BẬT) · nặng · off." },
+        { cmd: "/nsfw", desc: "Xem trạng thái hiện tại hoặc đổi mức: /nsfw nhẹ · vừa (mặc định BẬT) · nặng · on · off." },
         { cmd: "/dark vừa", desc: "Chỉnh bầu không khí khắc nghiệt của thế giới: nhẹ · vừa · nặng." },
         { cmd: "/tua qua đêm", desc: "Tua nhanh thời gian, giấc ngủ, chặng đường hoặc sang mùa kế tiếp." },
         { cmd: "/length 2", desc: "Chọn độ dài lượt truyện: 1 (Gọn) · 2 (Vừa) · 3 (Đại cảnh)." },
         { cmd: "/recap", desc: "Tóm tắt ngắn tình hình sinh tồn, lãnh thổ, bầy đàn và mối nguy gần nhất." },
-        { cmd: "/gm [câu hỏi]", desc: "Hỏi riêng Quản Trò về luật sinh học hoặc thế giới mà không đẩy cảnh." }
+        { cmd: "/gm ", desc: "Hỏi riêng Quản Trò về luật sinh học hoặc thế giới mà không đẩy cảnh (gõ câu hỏi sau /gm)." },
+        { cmd: "(OOC: )", desc: "Nhắn riêng ngoài truyện cho Quản Trò điều chỉnh nhịp độ mà không ảnh hưởng nhân vật." }
       ];
 
       const SPECIES_PRESETS = [
@@ -1215,17 +1216,87 @@ Hãy DỪNG CÂU CHUYỆN NGAY TẠI ĐÂY.
 - KHÔNG dùng bất kỳ thẻ XML nào trong toàn bộ bản tổng kết này (chỉ dùng văn bản thuần, đề mục và gạch đầu dòng rõ ràng).
 - TUYỆT ĐỐI KHÔNG tóm tắt qua loa, KHÔNG bịa thêm chi tiết chưa từng xảy ra. Chỗ nào không nhớ chắc chắn, ghi thẳng [Chưa rõ - cần người chơi bổ sung].
 
-Hãy viết bản HỒ SƠ CHUYỂN SINH đầy đủ, sắc nét theo đúng 10 MỤC:
-I. MỐC THỜI GIAN, MÙA VỤ, HƯỚNG GIÓ, KHU VỰC & VỊ TRÍ HIỆN TẠI
-II. TRẠNG THÁI SINH HỌC & HỒ SƠ NHÂN VẬT (loài, kích cỡ, giới tính, tuổi/giai đoạn đời, vết sẹo, vết thương/nhiễm trùng/ký sinh, đói/khát/thể lực, mùi trên thân, bản năng & chu kỳ sinh học, kỹ năng sinh tồn)
-III. BIÊN NIÊN SỬ HÀNH TRÌNH SINH TỒN CHI TIẾT THEO TỪNG CHẶNG
-IV. HỒ SƠ TỪNG SINH VẬT & CON NGƯỜI ĐÃ GẶP (ghi rõ: vị trí, tính khí, thái độ, ký ức chung, ĐIỀU ĐÃ BIẾT kèm nguồn vật lý, và ĐIỀU TUYỆT ĐỐI CHƯA BIẾT)
+Hãy viết một bản HỒ SƠ CHUYỂN SINH thật đầy đủ, sắc nét và chính xác tuyệt đối theo đúng 10 MỤC dưới đây:
+
+====================================================================
+I. MỐC THỜI GIAN, MÙA VỤ & VỊ TRÍ HIỆN TẠI
+====================================================================
+- Số lượt hiện tại (Turn):
+- Mùa hiện tại (Xuân / Hạ / Thu / Đông hoặc Mùa Mưa / Mùa Khô), Ngày thứ bao nhiêu & Buổi/Giờ cụ thể:
+- Thời tiết, nhiệt độ, ánh sáng và HƯỚNG GIÓ hiện tại:
+- Vị trí chính xác: [Khu vực thế giới] > [Vùng sinh thái] > [Địa điểm cụ thể] (mặt đất / mái nhà / cống ngầm / trên không / dưới nước)
+
+====================================================================
+II. TRẠNG THÁI SINH HỌC & HỒ SƠ NHÂN VẬT
+====================================================================
+- Tên/Biệt danh, Loài động vật, Nhóm kích cỡ (Size Tier), Giới tính, Tuổi/Giai đoạn đời (đúng như đã khai báo), Xuất thân:
+- Ngoại hình hiện tại, tình trạng bộ lông/vảy/vũ (ướt, dính bùn, dính máu, rụng lông thay mùa...) và các vết sẹo vĩnh viễn:
+- Tình trạng Sức khỏe tổng quan & danh sách CHI TIẾT từng vết thương, nhiễm trùng, ký sinh trùng hoặc ngộ độc đang chịu:
+- Độ No (% — 100% là no), Độ Nước/Oxy (% — 100% là đủ), Thể lực (%):
+- Trạng thái Bản năng hiện tại & Chu kỳ sinh học (động dục / mang thai / nuôi con nếu có):
+- Mùi hương đang bám trên thân & vật/mồi đang ngậm hoặc mang theo (nếu có):
+- Các kỹ năng sinh tồn thực tế đã quen thuộc theo trải nghiệm hành trình:
+
+====================================================================
+III. BIÊN NIÊN SỬ HÀNH TRÌNH SINH TỒN (THEO TRÌNH TỰ THỜI GIAN)
+====================================================================
+Chia hành trình từ lúc bắt đầu đến hiện tại thành từng CHẶNG rõ ràng (không nén 20–30 lượt thành 1 câu):
+- Địa điểm, mùa vụ và các sự kiện sinh tồn chính.
+- Những cuộc săn mồi, giao đấu tranh lãnh thổ/bạn tình hoặc lần thoát chết trước thiên địch/con người quan trọng nhất.
+- Hậu quả kéo dài để lại (vết sẹo, mất đồng minh, đổi địa bàn, học được thói quen mới).
+
+====================================================================
+IV. HỒ SƠ TỪNG SINH VẬT & CON NGƯỜI ĐÃ GẶP (BẢO TOÀN TƯỜNG LỬA NHẬN THỨC)
+====================================================================
+Liệt kê TỪNG cá thể động vật (đồng loại, bầy đàn, bạn tình, đàn con, địch thủ, loài cộng sinh) và con người đã từng tương tác. Với mỗi cá thể, ghi đủ 7 ý:
+1. Tên/Cách nhận diện, Loài (hoặc vai trò nếu là con người), ngoại hình/mùi hương đặc trưng.
+2. Vị trí hiện tại và lịch trình/mục tiêu sinh tồn riêng của họ.
+3. Tính khí cốt lõi, tôn ti trong bầy và thói quen hành vi đặc trưng.
+4. Thái độ, mức độ tin cậy hoặc thù địch với nhân vật tôi.
+5. Ký ức chung cụ thể (đã săn cùng, chia mồi, đánh nhau, cứu nhau hay từng xua đuổi).
+6. ĐIỀU CÁ THỂ NÀY ĐÃ BIẾT (kèm nguồn vật lý hợp lệ: trực tiếp thấy, ngửi thấy mùi, nghe thấy).
+7. ĐIỀU CÁ THỂ NÀY TUYỆT ĐỐI CHƯA BIẾT (bí mật riêng của nhân vật tôi, nơi giấu hang/mồi, chuyện xảy ra khi họ không có mặt hoặc ngược hướng gió).
+
+====================================================================
 V. LÃNH THỔ, BẦY ĐÀN & BIẾN ĐỘNG HỆ SINH THÁI
+====================================================================
+- Các nơi trú ẩn (hang, hốc cây, mái tôn, gầm xe...) đã phát hiện hoặc đang sử dụng.
+- Ranh giới lãnh thổ đã đánh dấu bằng mùi hương/vết cào và mức độ ổn định của dấu mùi.
+- Danh sách đầy đủ Bầy đàn / Bạn tình / Đàn con hiện tại (kèm tình trạng sức khỏe từng cá thể).
+- Những thay đổi lâu dài của thế giới xung quanh (bầy địch bị đánh đuổi, khu rừng có bẫy mới, đội bắt thú hoang đang quét khu phố nào, dịch bệnh hoặc bão vừa đi qua).
+
+====================================================================
 VI. MỤC TIÊU SINH TỒN, MỐI NGUY & SỰ KIỆN SẮP TỚI
-VII. DẤU VẾT, NGUỒN NƯỚC/MỒI & ĐỊA ĐIỂM ĐÃ THUỘC LÒNG
-VIII. LỊCH SỬ MÙA VỤ, DI CƯ & VÒNG ĐỜI (nếu có chuyển sinh / kế tục)
-IX. KHUNG HÌNH ĐÓNG BĂNG CỦA CẢNH HIỆN TẠI (địa hình, gió/mùi, danh sách hiện diện, trích 2-4 câu cuối cùng)
-X. GHI CHÚ VĂN PHONG, MỨC /nsfw, /dark & THỎA THUẬN OOC`
+====================================================================
+- Mục tiêu ngắn hạn và dài hạn nhân vật đang theo đuổi (tìm mồi, vượt mùa đông, nuôi con, di cư, chiếm lãnh thổ...).
+- Các mối nguy đang rình rập gần kề (thiên địch đang lần dấu, vết thương sắp nhiễm trùng, thợ săn, mùa đông sắp ập tới...).
+
+====================================================================
+VII. DẤU VẾT, NGUỒN TÀI NGUYÊN & ĐỊA ĐIỂM ĐÃ THUỘC LÒNG
+====================================================================
+- Các nguồn nước sạch, bãi rác có giờ đổ cố định, lối thoát cống ngầm, đường mái nhà, bãi săn nhiều mồi hoặc khu vực có bẫy/bả độc cần tránh mà nhân vật đã tự khám phá.
+
+====================================================================
+VIII. LỊCH SỬ MÙA VỤ, DI CƯ & VÒNG ĐỜI (NẾU CÓ CHUYỂN SINH / KẾ TỤC)
+====================================================================
+- Các mốc chuyển mùa đã đi qua và tác động để lại.
+- Nếu nhân vật từng chết và chọn Chuyển sinh loài khác hoặc Kế tục đời con/bầy: ghi rõ mối liên hệ với kiếp trước / thế hệ trước.
+
+====================================================================
+IX. KHUNG HÌNH ĐÓNG BĂNG CỦA CẢNH HIỆN TẠI (ĐỂ NỐI MẠCH LIỀN LẠC)
+====================================================================
+Mô tả chính xác khoảnh khắc ngay trước khi tôi gửi lệnh chuyển sinh:
+- Bối cảnh vật lý chi tiết: địa hình, ánh sáng, âm thanh, các tầng mùi hương theo chiều gió.
+- Danh sách toàn bộ sinh vật và con người đang có mặt ngay tại cảnh này: vị trí, khoảng cách, tư thế, ai ở đầu gió/cuối gió.
+- Vật/mồi nhân vật đang ngậm hoặc tình trạng đang ẩn nấp/rình mồi/chạy trốn.
+- Trích chính xác 2–4 câu hành động hoặc diễn biến CUỐI CÙNG vừa xảy ra ngay trước lúc dừng.
+
+====================================================================
+X. GHI CHÚ VĂN PHONG, MỨC ĐỘ & THỎA THUẬN OOC
+====================================================================
+- Mức /nsfw hiện tại (mặc định BẬT vừa / nhẹ / nặng / off) và mức /dark hiện tại.
+- Mức độ dài lượt truyện (/length 1|2|3) và tông văn phong giác quan đang hợp gu người chơi.
+- Mọi yêu cầu/điều chỉnh OOC khác người chơi từng nhắc trong phòng chat cũ.`
         },
         part2: {
           hint: "Sau khi đọc và chỉnh tay bản tổng kết ở phòng cũ (nếu cần), dán nguyên khối này vào đầu phòng chat mới:",
